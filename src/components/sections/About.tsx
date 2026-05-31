@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { MapPin, CircleDot, Languages, Github } from "lucide-react";
 import { SectionLabel } from "../ui/SectionLabel";
+import { Flag, type CountryCode } from "../ui/Flag";
 import { social } from "@/lib/data";
 
 const stats = [
@@ -156,19 +157,19 @@ export function About() {
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <LangBar
-                  flag="🇧🇷"
+                  country="BR"
                   name={t("languages.portuguese")}
                   level={t("languages.portugueseLevel")}
                   percent={100}
                 />
                 <LangBar
-                  flag="🇪🇸"
+                  country="ES"
                   name={t("languages.spanish")}
                   level={t("languages.spanishLevel")}
                   percent={90}
                 />
                 <LangBar
-                  flag="🇺🇸"
+                  country="US"
                   name={t("languages.english")}
                   level={t("languages.englishLevel")}
                   percent={65}
@@ -183,12 +184,12 @@ export function About() {
 }
 
 function LangBar({
-  flag,
+  country,
   name,
   level,
   percent,
 }: {
-  flag: string;
+  country: CountryCode;
   name: string;
   level: string;
   percent: number;
@@ -197,7 +198,7 @@ function LangBar({
     <div>
       <div className="mb-2 flex items-center justify-between text-sm">
         <span className="flex items-center gap-1.5">
-          <span className="text-base">{flag}</span>
+          <Flag country={country} />
           <span className="text-foreground/90">{name}</span>
         </span>
         <span className="text-xs text-brand-300">{level}</span>

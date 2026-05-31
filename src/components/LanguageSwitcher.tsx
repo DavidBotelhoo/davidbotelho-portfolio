@@ -5,12 +5,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/routing";
 import { Globe, Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { Flag, type CountryCode } from "./ui/Flag";
 
 const languages = [
-  { code: "pt", name: "Português", flag: "🇧🇷" },
-  { code: "es", name: "Español", flag: "🇪🇸" },
-  { code: "en", name: "English", flag: "🇺🇸" },
-] as const;
+  { code: "pt", name: "Português", country: "BR" },
+  { code: "es", name: "Español", country: "ES" },
+  { code: "en", name: "English", country: "US" },
+] as const satisfies { code: string; name: string; country: CountryCode }[];
 
 export function LanguageSwitcher() {
   const t = useTranslations("nav");
@@ -68,7 +69,7 @@ export function LanguageSwitcher() {
               )}
             >
               <span className="flex items-center gap-2">
-                <span className="text-base leading-none">{lang.flag}</span>
+                <Flag country={lang.country} />
                 <span>{lang.name}</span>
               </span>
               {locale === lang.code && <Check className="h-3.5 w-3.5" />}
