@@ -61,7 +61,7 @@ export function Footer() {
 
         <div className="mt-10 border-t border-brand-900/30 pt-6 text-center">
           <p className="font-mono text-xs text-muted-foreground">
-            © {year} David Botelho. {t("rights")}
+            © {year} David Frank Botelho. {t("rights")}
           </p>
         </div>
       </div>
